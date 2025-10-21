@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعرف الأثري لليمن القديم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header class="ancient-header">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>المعرف الأثري لليمن القديم</h1>
+                    <span class="sabaean-subtitle">𐩪𐩨𐩱 𐩺𐩣𐩬 𐩢𐩣𐩡𐩫</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#hero" class="nav-link">الرئيسية</a></li>
+                    <li><a href="#api-key-manager" class="nav-link" onclick="openAIManager.toggleApiKeySection()">🔑 المفتاح</a></li>
+                    <li><a href="#text-translator" class="nav-link">ترجمة النقوش</a></li>
+                    <li><a href="#musnad-keyboard" class="nav-link">لوحة المفاتيح</a></li>
+                    <li><a href="#image-analyzer" class="nav-link">تحليل الصور</a></li>
+                    <li><a href="#interactive-map" class="nav-link">الخرائط</a></li>
+                    <li><a href="#ai-assistant" class="nav-link">المساعد الذكي</a></li>
+                    <li><a href="#kingdoms" class="nav-link">الممالك</a></li>
+                </ul>
+                <button class="nav-toggle" aria-label="قائمة التنقل">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- قسم إدارة مفتاح OpenAI -->
+    <section id="api-key-manager" class="api-key-section">
+        <div class="api-key-container">
+            <div class="api-key-header" id="api-key-header">
+                <div class="header-main">
+                    <h3>🛡️ إدارة مفتاح OpenAI API</h3>
+                    <span class="api-status" id="api-status-text">غير مُحمّل</span>
+                </div>
+                <button class="api-key-toggle" id="api-key-toggle">
+                    <span class="toggle-icon">▼</span>
+                </button>
+            </div>
+            
+            <div class="api-key-content" id="api-key-content">
+                <div class="api-key-form">
+                    <div class="form-group">
+                        <label for="openai-api-key" class="form-label">
+                            <span class="label-icon">🔑</span>
+                            مفتاح OpenAI API:
+                        </label>
+                        <div class="input-with-actions">
+                            <input 
+                                type="password" 
+                                id="openai-api-key"
+                                class="ancient-input"
+                                placeholder="sk-... أدخل مفتاح OpenAI API هنا"
+                                autocomplete="off"
+                            >
+                            <button type="button" id="toggle-key-visibility" class="visibility-toggle">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <small class="form-hint">
+                            سيتم تخزين المفتاح محلياً على جهازك فقط ولن يتم إرساله إلى أي خادم خارجي
+                        </small>
+                    </div>
+                    
+                    <div class="api-key-actions">
+                        <button id="save-api-key" class="ancient-button primary">
+                            <span class="btn-icon">💾</span>
+                            حفظ المفتاح
+                        </button>
+                        <button id="test-api-key" class="ancient-button secondary">
+                            <span class="btn-icon">🧪</span>
+                            اختبار المفتاح
+                        </button>
+                        <button id="clear-api-key" class="ancient-button warning">
+                            <span class="btn-icon">🗑️</span>
+                            مسح المفتاح
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="api-key-status" id="api-key-status">
+                    <div class="status-placeholder">
+                        <p>لم يتم حفظ أي مفتاح بعد. يرجى إدخال مفتاح OpenAI API صالح.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي -->
+    <main class="main-content">
+        <!-- قسم البطل -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">اكتشف كنوز الحضارات اليمنية القديمة</h2>
+                    <p class="hero-description">
+                        بوابة ذكية تعتمد على الذكاء الاصطناعي لفك رموز النقوش والكتابات القديمة 
+                        واستكشاف تاريخ الممالك اليمنية العظيمة
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="ancient-button primary" onclick="scrollToSection('text-translator')">
+                            ابدأ الرحلة
+                        </button>
+                        <button class="ancient-button secondary" onclick="scrollToSection('interactive-map')">
+                            استكشف الخرائط
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="ancient-artifact">
+                        <div class="artifact-circle"></div>
+                        <div class="artifact-pattern"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مترجم النقوش -->
+        <section id="text-translator" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">𓋴 مترجم النقوش القديمة 𓋴</h2>
+                <p class="section-description">ترجمة وتحليل النقوش بالخطوط اليمنية القديمة باستخدام الذكاء الاصطناعي</p>
+            </div>
+            
+            <div class="translator-container">
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="ancient-text" class="form-label">النص القديم:</label>
+                        <textarea 
+                            id="ancient-text" 
+                            class="ancient-textarea"
+                            placeholder="𐩬𐩡𐩥𐩬 𐩥𐩬𐩡𐩥 𐩥𐩬𐩡𐩥..."
+                            rows="6"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="script-selector">
+                        <h4>اختر نوع الخط:</h4>
+                        <div class="script-buttons">
+                            <button class="script-btn active" data-script="musnad">
+                                <span class="script-icon">𐩠</span>
+                                الخط المسند
+                            </button>
+                            <button class="script-btn" data-script="himyaric">
+                                <span class="script-icon">𐩺</span>
+                                الخط الحميري
+                            </button>
+                            <button class="script-btn" data-script="qatabanic">
+                                <span class="script-icon">𐩤</span>
+                                الخط القتباني
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="translate-btn" class="ancient-button primary large">
+                        <span class="btn-icon">🔍</span>
+                        ترجمة النص
+                    </button>
+                </div>
+                
+                <div class="output-section">
+                    <div class="result-card">
+                        <h3 class="result-title">الترجمة العربية:</h3>
+                        <div id="translation-result" class="result-text">
+                            <p class="placeholder-text">سيظهر هنا ترجمة النص القديم...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3 class="result-title">التحليل الأثري:</h3>
+                        <div id="analysis-result" class="analysis-text">
+                            <div class="analysis-grid">
+                                <div class="analysis-item">
+                                    <strong>المملكة:</strong> 
+                                    <span id="kingdom-result" class="result-value">-</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <strong>الفترة الزمنية:</strong> 
+                                    <span id="period-result" class="result-value">-</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <strong>الموقع:</strong> 
+                                    <span id="location-result" class="result-value">-</span>
+                                </div>
+                                <div class="analysis-item full-width">
+                                    <strong>السياق التاريخي:</strong> 
+                                    <span id="context-result" class="result-value">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة مفاتيح الخط المسند -->
+        <section id="musnad-keyboard" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">⌨️ لوحة مفاتيح الخط المسند ⌨️</h2>
+                <p class="section-description">استخدم لوحة المفاتيح لإدخال النصوص بالخط المسند بسهولة</p>
+            </div>
+            
+            <div class="keyboard-container">
+                <!-- شريط معاينة النص -->
+                <div class="keyboard-preview">
+                    <div class="preview-header">
+                        <h4>معاينة النص:</h4>
+                        <button id="copy-text" class="ancient-button small">
+                            <span class="btn-icon">📋</span>
+                            نسخ
+                        </button>
+                    </div>
+                    <div id="text-preview" class="text-preview">
+                        <span id="preview-text">النص سيظهر هنا...</span>
+                    </div>
+                </div>
+                
+                <!-- لوحة المفاتيح -->
+                <div class="keyboard-wrapper">
+                    <!-- الصف الأول -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-char="𐩠">𐩠</button>
+                        <button class="keyboard-key" data-char="𐩡">𐩡</button>
+                        <button class="keyboard-key" data-char="𐩢">𐩢</button>
+                        <button class="keyboard-key" data-char="𐩣">𐩣</button>
+                        <button class="keyboard-key" data-char="𐩤">𐩤</button>
+                        <button class="keyboard-key" data-char="𐩥">𐩥</button>
+                        <button class="keyboard-key" data-char="𐩦">𐩦</button>
+                        <button class="keyboard-key" data-char="𐩧">𐩧</button>
+                        <button class="keyboard-key" data-char="𐩨">𐩨</button>
+                        <button class="keyboard-key" data-char="𐩩">𐩩</button>
+                    </div>
+                    
+                    <!-- الصف الثاني -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-char="𐩪">𐩪</button>
+                        <button class="keyboard-key" data-char="𐩫">𐩫</button>
+                        <button class="keyboard-key" data-char="𐩬">𐩬</button>
+                        <button class="keyboard-key" data-char="𐩭">𐩭</button>
+                        <button class="keyboard-key" data-char="𐩮">𐩮</button>
+                        <button class="keyboard-key" data-char="𐩯">𐩯</button>
+                        <button class="keyboard-key" data-char="𐩰">𐩰</button>
+                        <button class="keyboard-key" data-char="𐩱">𐩱</button>
+                        <button class="keyboard-key" data-char="𐩲">𐩲</button>
+                        <button class="keyboard-key" data-char="𐩳">𐩳</button>
+                    </div>
+                    
+                    <!-- الصف الثالث -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key" data-char="𐩴">𐩴</button>
+                        <button class="keyboard-key" data-char="𐩵">𐩵</button>
+                        <button class="keyboard-key" data-char="𐩶">𐩶</button>
+                        <button class="keyboard-key" data-char="𐩷">𐩷</button>
+                        <button class="keyboard-key" data-char="𐩸">𐩸</button>
+                        <button class="keyboard-key" data-char="𐩹">𐩹</button>
+                        <button class="keyboard-key" data-char="𐩺">𐩺</button>
+                        <button class="keyboard-key" data-char="𐩻">𐩻</button>
+                        <button class="keyboard-key" data-char="𐩼">𐩼</button>
+                        <button class="keyboard-key" data-char="𐩽">𐩽</button>
+                    </div>
+                    
+                    <!-- الصف الرابع - أزرار التحكم -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key control-key space" data-action="space">
+                            <span class="key-label">مسافة</span>
+                        </button>
+                        <button class="keyboard-key control-key backspace" data-action="backspace">
+                            <span class="key-label">⌫ حذف</span>
+                        </button>
+                        <button class="keyboard-key control-key clear" data-action="clear">
+                            <span class="key-label">🗑️ مسح الكل</span>
+                        </button>
+                        <button class="keyboard-key control-key copy" data-action="copy">
+                            <span class="key-label">📋 نسخ</span>
+                        </button>
+                        <button class="keyboard-key control-key paste" data-action="paste">
+                            <span class="key-label">📥 لصق</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- أزرار الإجراءات -->
+                <div class="keyboard-actions">
+                    <button id="use-in-translator" class="ancient-button primary">
+                        <span class="btn-icon">🔤</span>
+                        استخدام في المترجم
+                    </button>
+                    <button id="reset-keyboard" class="ancient-button secondary">
+                        <span class="btn-icon">🔄</span>
+                        إعادة تعيين
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- محلل الصور -->
+        <section id="image-analyzer" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">𓃻 محلل النقوش المصورة 𓃻</h2>
+                <p class="section-description">استخرج النقوش من الصور وترجمها آلياً باستخدام الذكاء الاصطناعي</p>
+            </div>
+            
+            <div class="image-analyzer-container">
+                <div class="upload-section">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-content">
+                            <span class="upload-icon">📷</span>
+                            <h4>اسحب وأفلت صورة النقش هنا</h4>
+                            <p>أو انقر للاختيار من الجهاز</p>
+                            <small>يدعم الصور: JPG, PNG, GIF (بحد أقصى 5MB)</small>
+                        </div>
+                        <input type="file" id="image-input" accept="image/*" hidden>
+                    </div>
+                    
+                    <div class="image-preview" id="image-preview">
+                        <div class="preview-header">
+                            <h4>معاينة الصورة</h4>
+                            <button class="close-preview" id="close-preview">×</button>
+                        </div>
+                        <img id="preview-img" src="" alt="معاينة الصورة">
+                        <button id="analyze-image-btn" class="ancient-button primary">
+                            <span class="btn-icon">🔬</span>
+                            تحليل النقش
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="image-results">
+                    <div class="result-column">
+                        <div class="result-card">
+                            <h3 class="result-title">النص المستخرج:</h3>
+                            <div id="extracted-text-result" class="result-text">
+                                <p class="placeholder-text">سيظهر هنا النص المستخرج من الصورة...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-column">
+                        <div class="result-card">
+                            <h3 class="result-title">التحليل المتقدم:</h3>
+                            <div id="image-analysis-result" class="analysis-text">
+                                <p class="placeholder-text">سيظهر هنا التحليل الكامل للنقش...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الخرائط التفاعلية -->
+        <section id="interactive-map" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">🗺️ الخرائط التاريخية 🗺️</h2>
+                <p class="section-description">استكشف حدود الممالك اليمنية القديمة عبر العصور</p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-controls">
+                    <div class="timeline-control">
+                        <label for="timeline-slider">الفترة الزمنية:</label>
+                        <input type="range" id="timeline-slider" min="0" max="100" value="50">
+                        <span id="timeline-value">1000 ق.م - 275 م</span>
+                    </div>
+                    
+                    <div class="kingdom-filters">
+                        <h4>الممالك:</h4>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-kingdom="all">الكل</button>
+                            <button class="filter-btn" data-kingdom="saba">سبأ</button>
+                            <button class="filter-btn" data-kingdom="himyar">حمير</button>
+                            <button class="filter-btn" data-kingdom="qataban">قتبان</button>
+                            <button class="filter-btn" data-kingdom="main">معين</button>
+                            <button class="filter-btn" data-kingdom="hadramaut">حضرموت</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper">
+                    <div id="ancient-map"></div>
+                    <div class="map-legend">
+                        <h4>مفتاح الخريطة:</h4>
+                        <div class="legend-items" id="legend-items"></div>
+                    </div>
+                </div>
+                
+                <div class="kingdom-info" id="kingdom-info">
+                    <div class="info-placeholder">
+                        <p>انقر على أي مملكة في الخريطة لعرض المعلومات</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المساعد الذكي -->
+        <section id="ai-assistant" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">🤖 المساعد الأثري الذكي 🤖</h2>
+                <p class="section-description">اطرح أي سؤال عن الآثار اليمنية القديمة</p>
+            </div>
+            
+            <div class="assistant-container">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">👑</div>
+                            <div class="message-content">
+                                <p>مرحباً! أنا المساعد الأثري المتخصص في حضارات اليمن القديمة. كيف يمكنني مساعدتك اليوم؟</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="chat-input" 
+                                placeholder="اطرح سؤالك عن الآثار اليمنية..."
+                                maxlength="500"
+                            >
+                            <button id="send-message" class="ancient-button primary">
+                                <span class="btn-icon">➤</span>
+                            </button>
+                        </div>
+                        <div class="input-hint">
+                            <small>يمكنك السؤال عن النقوش، الممالك، الحضارات، أو أي موضوع أثري</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <h4>أسئلة سريعة:</h4>
+                    <div class="question-chips">
+                        <button class="question-chip" data-question="ما هي أقدم النقوش السبئية؟">
+                            أقدم النقوش السبئية
+                        </button>
+                        <button class="question-chip" data-question="كيف تطور الخط المسند؟">
+                            تطور الخط المسند
+                        </button>
+                        <button class="question-chip" data-question="ما هي مميزات العمارة الحميرية؟">
+                            العمارة الحميرية
+                        </button>
+                        <button class="question-chip" data-question="حدثني عن تجارة البخور في سبأ">
+                            تجارة البخور
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الممالك -->
+        <section id="kingdoms" class="tool-section">
+            <div class="section-header">
+                <h2 class="section-title">👑 الممالك اليمنية القديمة 👑</h2>
+                <p class="section-description">تعرف على حضارات اليمن العظيمة عبر التاريخ</p>
+            </div>
+            
+            <div class="kingdoms-grid" id="kingdoms-grid">
+                <!-- سيتم ملؤه بالبيانات من JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="ancient-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>المعرف الأثري لليمن القديم</h4>
+                <p>منصة متكاملة تجمع بين التقنية الحديثة والتراث الأثري اليمني العريق</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#text-translator">مترجم النقوش</a></li>
+                    <li><a href="#image-analyzer">محلل الصور</a></li>
+                    <li><a href="#interactive-map">الخرائط</a></li>
+                    <li><a href="#ai-assistant">المساعد الذكي</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>الاتصال</h4>
+                <p>للاستفسارات الأكاديمية والتعاون</p>
+                <div class="contact-info">
+                    <p>البريد الإلكتروني: archaeology@yemen.com</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="academic-signature">
+                <div class="signature-seal">
+                    <div class="seal-circle"></div>
+                    <span class="seal-text">𐩺𐩣𐩬</span>
+                </div>
+                <div class="signature-text">
+                    <p class="signature-name">تصميم وإشراف: الدكتورة / غناء الحطامي</p>
+                    <p class="signature-title">أستاذة الآثار اليمنية القديمة - جامعة صنعاء</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 المركز المتخصص للآثار اليمنية القديمة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- المكتبات الخارجية -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    
+    <!-- ملفات JavaScript -->
+    <script src="data/kingdoms.js"></script>
+    <script src="data/timeline.js"></script>
+    <script src="js/api-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/translator.js"></script>
+    <script src="js/musnad-keyboard.js"></script>
+    <script src="js/image-analyzer.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/ai-assistant.js"></script>
+</body>
+</html>
